@@ -18,6 +18,7 @@
         self.homeModules.martin-vortex
         self.homeModules.stylix
         self.homeModules.lutris
+        self.homeModules.wowup-cf
         self.homeModules.niri
         self.homeModules.fuzzel
         self.homeModules.ghostty
