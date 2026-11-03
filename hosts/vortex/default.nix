@@ -80,6 +80,8 @@
       fstrim.enable = true;
 
       sunshine.settings = {
+        # Under Wayland Sunshine otherwise probes the portal first, which hangs on niri's "Share Screen" dialog.
+        capture = "kms";
         csrf_allowed_origins = "https://vortex.treml.group";
         do_cmd = "";
         # vaapi over the newer, less mature vulkan encoder (Sunshine#4944, #5020).
