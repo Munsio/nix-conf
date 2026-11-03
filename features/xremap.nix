@@ -28,6 +28,7 @@
             "Super-z" = "C-z";
             "Super-a" = "C-a";
             "Super-l" = "C-l";
+            "Super-t" = "C-t";
           };
         }
       ];
