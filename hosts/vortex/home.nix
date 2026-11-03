@@ -18,7 +18,8 @@
         self.homeModules.martin-vortex
         self.homeModules.stylix
         self.homeModules.lutris
-        self.homeModules.openbox
+        self.homeModules.niri
+        self.homeModules.fuzzel
         self.homeModules.ghostty
         self.homeModules.vortex-display
         inputs.stylix.homeModules.stylix
@@ -29,52 +30,25 @@
   };
 
   flake.homeModules.vortex-display = {
-    config,
-    pkgs,
-    ...
-  }: {
     # DP-1 is the virtual Sunshine display (EDID set in hosts/vortex/default.nix);
-    # HDMI-2 is the real monitor for emergency local access.
-    # pcmanfm --desktop draws desktop icons, which bare Openbox lacks.
-    xdg.configFile."openbox/autostart" = {
-      executable = true;
-      text = ''
-        #!${pkgs.runtimeShell}
-        ${pkgs.xrandr}/bin/xrandr --output DP-1 --primary --mode 3440x1440 --rate 100 --output HDMI-2 --auto --right-of DP-1
+    # HDMI-A-2 is the real monitor for emergency local access.
+    xdg.configFile."niri/config.kdl".text = ''
+      output "DP-1" {
+          mode "3440x1440"
+          position x=0 y=0
+      }
 
-        # This is a headless streaming box; the display must never DPMS-sleep.
-        # Sunshine's KMS capture can't recover once that happens (breaks with
-        # "Error: Couldn't import RGB Image: 00003009" / EGL_BAD_MATCH on
-        # every subsequent frame until the service crashes) and upstream has
-        # no automatic re-wake/reinit on client connect yet
-        # (LizardByte/Sunshine discussion #439).
-        ${pkgs.xset}/bin/xset -dpms
-        ${pkgs.xset}/bin/xset s off
+      output "HDMI-A-2" {
+          position x=3440 y=0
+      }
 
-        ${pkgs.pcmanfm}/bin/pcmanfm --desktop &
+      debug {
+          // Fullscreen games scan out DCC-compressed buffers that Sunshine's KMS capture can't import (crashes it, Sunshine#5471)
+          disable-direct-scanout
+      }
 
-        # Autostart Steam so it's already up and logged in by the time a
-        # Sunshine/Moonlight session connects, instead of making the remote
-        # client wait through Steam's own startup.
-        ${pkgs.steam}/bin/steam &
-      '';
-    };
-
-    # Reusing each package's own shipped .desktop file (correct Icon=
-    # already set) rather than hand-authoring new ones.
-    home.file = {
-      "Desktop/steam.desktop".source = "${pkgs.steam}/share/applications/steam.desktop";
-      "Desktop/heroic.desktop".source = "${pkgs.heroic}/share/applications/com.heroicgameslauncher.hgl.desktop";
-      "Desktop/lutris.desktop".source = "${pkgs.lutris}/share/applications/net.lutris.Lutris.desktop";
-      "Desktop/pcmanfm.desktop".source = "${pkgs.pcmanfm}/share/applications/pcmanfm.desktop";
-      "Desktop/zen-browser.desktop".source = "${config.programs.zen-browser.finalPackage}/share/applications/zen-twilight.desktop";
-    };
-
-    # Launch desktop icons directly instead of showing the ambiguous
-    # Execute/Open/Cancel dialog libfm defaults to.
-    xdg.configFile."libfm/libfm.conf".text = ''
-      [config]
-      quick_exec=1
+      // Already logged in by the time a Moonlight session connects
+      spawn-at-startup "steam"
     '';
   };
 }

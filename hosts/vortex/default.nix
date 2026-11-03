@@ -21,7 +21,7 @@
       self.nixosModules.steam
       self.nixosModules.heroic
       self.nixosModules.greetd
-      self.nixosModules.openbox
+      self.nixosModules.niri
       self.nixosModules.martin-user
       self.nixosModules.vortex-home-manager
       self.nixosModules.vortex-disko
@@ -71,7 +71,7 @@
 
     services = {
       greetd.settings.initial_session = {
-        command = "startx";
+        command = "niri-session";
         user = "martin";
       };
 
@@ -112,8 +112,7 @@
 
     # logind requires interactive polkit auth for reboot/poweroff by default,
     # which has nowhere to go on this headless box (no polkit auth agent
-    # running). Grant it unconditionally for wheel so the Openbox power
-    # menu items actually work.
+    # running). Grant it unconditionally for wheel so reboot/poweroff work.
     security.polkit.extraConfig = ''
       polkit.addRule(function(action, subject) {
         if ((action.id == "org.freedesktop.login1.reboot" ||
@@ -133,11 +132,6 @@
     # ownership on mount, so it defaults to root:root 0755 (unwritable by
     # martin). This is the game library disk, so martin needs write access.
     systemd.tmpfiles.rules = ["d /data 0755 martin users -"];
-
-    # Fullscreen games flip DCC-compressed buffers that Sunshine's KMS capture can't import (crashes it, Sunshine#5471)
-    services.xserver.deviceSection = ''
-      Option "PageFlip" "off"
-    '';
 
     # Virtual Sunshine display on the empty DP-1 connector: forced on from boot
     # with a generated EDID whose only mode is 3440x1440@100 (CVT-RB v2; plain
