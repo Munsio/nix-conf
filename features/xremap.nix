@@ -12,9 +12,10 @@
       config.keymap = [
         {
           name = "macOS-style editing shortcuts from the Keychron (Mac mode)";
+          # By USB id: the K1 Max types through more than one evdev node.
           device.only = [
-            "Keychron Keychron K1 Max Keyboard"
-            "Keychron  Keychron Link  Keyboard"
+            "ids:0x3434:0x0a10" # K1 Max
+            "ids:0x3434:0xd030" # Keychron Link dongle
           ];
           # Ghostty binds super+c/v/a natively (features/ghostty.nix) and has no
           # cut/undo actions; stepping aside here lets those fire instead of
@@ -26,6 +27,7 @@
             "Super-x" = "C-x";
             "Super-z" = "C-z";
             "Super-a" = "C-a";
+            "Super-l" = "C-l";
           };
         }
       ];
