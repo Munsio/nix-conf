@@ -1,5 +1,14 @@
 {...}: {
   flake.homeModules.stylix = {pkgs, ...}: {
+    # The qt target pulls in Kvantum Manager; stylix writes the Kvantum config itself.
+    xdg.dataFile."applications/kvantummanager.desktop".text = ''
+      [Desktop Entry]
+      Type=Application
+      Name=Kvantum Manager
+      Exec=kvantummanager
+      NoDisplay=true
+    '';
+
     stylix = {
       enable = true;
       autoEnable = false;
