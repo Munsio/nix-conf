@@ -30,6 +30,7 @@
             "Super-l" = "C-l";
             "Super-t" = "C-t";
             "Super-w" = "C-w";
+            "Super-r" = "C-r";
           };
         }
       ];
