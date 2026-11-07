@@ -1,5 +1,5 @@
 {...}: {
   flake.homeModules.wowup-cf = {pkgs, ...}: {
-    home.packages = [pkgs.wowup-cf];
+    home.packages = [pkgs.unstable.wowup-cf];
   };
 }
