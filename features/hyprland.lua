@@ -56,10 +56,10 @@ hl.bind("ALT + mouse_up", hl.dsp.focus({ workspace = "r-1" }))
 hl.bind("ALT + CTRL + right", hl.dsp.focus({ workspace = "m+1" }))
 hl.bind("ALT + CTRL + left", hl.dsp.focus({ workspace = "m-1" }))
 
-hl.bind("SUPER + ALT + left", hl.dsp.window.resize({ x = -20, y = 0 }))
-hl.bind("SUPER + ALT + right", hl.dsp.window.resize({ x = 20, y = 0 }))
-hl.bind("SUPER + ALT + up", hl.dsp.window.resize({ x = 0, y = -20 }))
-hl.bind("SUPER + ALT + down", hl.dsp.window.resize({ x = 0, y = 20 }))
+hl.bind("SUPER + ALT + left", hl.dsp.window.resize({ x = -20, y = 0, relative = true }))
+hl.bind("SUPER + ALT + right", hl.dsp.window.resize({ x = 20, y = 0, relative = true }))
+hl.bind("SUPER + ALT + up", hl.dsp.window.resize({ x = 0, y = -20, relative = true }))
+hl.bind("SUPER + ALT + down", hl.dsp.window.resize({ x = 0, y = 20, relative = true }))
 
 for i = 1, 10 do
   local ws = tostring(i % 10)
