@@ -1,13 +1,6 @@
 {...}: {
-  flake.nixosModules.print = {pkgs, ...}: {
-    services = {
-      printing = {
-        enable = true;
-        drivers = with pkgs; [
-          hplip
-        ];
-      };
-    };
+  flake.nixosModules.print = {
+    services.printing.enable = true;
 
     hardware.printers = {
       ensureDefaultPrinter = "HP_Laser_107w";
@@ -21,6 +14,18 @@
           ppdOptions.PageSize = "A4";
         }
       ];
+    };
+
+    # "everywhere" queries the printer live, so wait for network and retry
+    systemd.services.ensure-printers = {
+      wants = ["network-online.target"];
+      after = ["network-online.target"];
+      startLimitIntervalSec = 600;
+      startLimitBurst = 10;
+      serviceConfig = {
+        Restart = "on-failure";
+        RestartSec = 30;
+      };
     };
   };
 }
