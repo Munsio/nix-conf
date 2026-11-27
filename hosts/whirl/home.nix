@@ -62,7 +62,7 @@
         self.homeModules.stylix
         self.homeModules.wayland-idle-inhibitor
         inputs.stylix.homeModules.stylix
-        inputs.nvf.homeManagerModules.nvf
+        inputs.nvf.homeModules.nvf
         inputs.wayland-pipewire-idle-inhibit.homeModules.default
         inputs.zen-browser-flake.homeModules.beta
       ];

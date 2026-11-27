@@ -23,7 +23,7 @@
         self.homeModules.ghostty
         self.homeModules.vortex-display
         inputs.stylix.homeModules.stylix
-        inputs.nvf.homeManagerModules.nvf
+        inputs.nvf.homeModules.nvf
         inputs.zen-browser-flake.homeModules.twilight
       ];
     };
