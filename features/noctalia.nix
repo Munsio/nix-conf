@@ -56,7 +56,10 @@
 
         battery.warning_threshold = 30;
 
-        wallpaper.enabled = false;
+        wallpaper = {
+          enabled = true;
+          default.path = "${config.stylix.image}";
+        };
         dock.enabled = false;
 
         notification.position = "top_right";
@@ -103,6 +106,22 @@
           "dotnetrob/cat"
         ];
       };
+    };
+
+    xdg.configFile = lib.mkIf (config.niri.enable or false) {
+      "niri/config.kdl".text = ''include "noctalia.kdl"'';
+      "niri/noctalia.kdl".text = ''
+        spawn-at-startup "noctalia"
+
+        switch-events {
+            // noctalia only locks on lid close when logind actually suspends (not when docked)
+            lid-close { spawn "noctalia" "msg" "session" "lock"; }
+        }
+
+        binds {
+            Mod+L allow-when-locked=true { spawn "noctalia" "msg" "session" "lock"; }
+        }
+      '';
     };
 
     wayland.windowManager.hyprland.extraConfig = lib.mkIf config.wayland.windowManager.hyprland.enable ''

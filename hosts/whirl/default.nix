@@ -23,7 +23,8 @@
       self.nixosModules.print
       self.nixosModules.qmk
       self.nixosModules.martin-user
-      self.nixosModules.hypr-desktop
+      self.nixosModules.greetd
+      self.nixosModules.niri
       self.nixosModules.whirl-home-manager
     ];
 
@@ -39,6 +40,7 @@
 
     environment.systemPackages = with pkgs; [
       brightnessctl
+      wlinhibit
     ];
   };
 

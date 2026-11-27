@@ -43,7 +43,11 @@
                 noctalia msg session lock
                 ;;
             "󰤄 Logout")
-                hyprctl dispatch 'hl.dsp.exit()'
+                if [ -n "$NIRI_SOCKET" ]; then
+                    niri msg action quit --skip-confirmation
+                else
+                    hyprctl dispatch 'hl.dsp.exit()'
+                fi
                 ;;
             "󰒲 Suspend")
                 noctalia msg session lock-and-suspend
@@ -65,6 +69,17 @@
       hl.bind("CTRL + ALT + V", hl.dsp.exec_cmd("clipman pick --tool=CUSTOM --tool-args='fuzzel -w 100 -d'"))
       hl.layer_rule({ match = { namespace = "launcher" }, no_anim = true })
     '';
+
+    xdg.configFile = lib.mkIf (config.niri.enable or false) {
+      "niri/config.kdl".text = ''include "fuzzel.kdl"'';
+      "niri/fuzzel.kdl".text = ''
+        binds {
+            Mod+Space { spawn "fuzzel"; }
+            Mod+Escape { spawn "${config.home.homeDirectory}/.local/bin/fuzzel-power-menu"; }
+            Mod+Ctrl+V { spawn "clipman" "pick" "--tool=CUSTOM" "--tool-args=fuzzel -w 100 -d"; }
+        }
+      '';
+    };
 
     home.sessionVariables = {PATH = "$HOME/.local/bin:$PATH";};
   };
