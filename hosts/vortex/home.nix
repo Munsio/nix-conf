@@ -20,7 +20,6 @@
         self.homeModules.lutris
         self.homeModules.wowup-cf
         self.homeModules.niri
-        self.homeModules.fuzzel
         self.homeModules.ghostty
         self.homeModules.vortex-display
         inputs.stylix.homeModules.stylix
