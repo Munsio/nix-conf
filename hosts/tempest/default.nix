@@ -17,6 +17,7 @@
       self.darwinModules.unstableOverlay
       self.darwinModules.martin-user
       self.darwinModules.martin-tempest
+      self.darwinModules.omniwm
     ];
 
     nix.enable = false;
@@ -51,6 +52,7 @@
         "colima"
       ];
       casks = [
+        "ghostty"
         "kitty"
         "zen"
         "maccy"

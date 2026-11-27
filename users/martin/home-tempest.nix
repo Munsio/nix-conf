@@ -23,6 +23,8 @@
       self.homeModules.zed
       self.homeModules.zoxide
       self.homeModules.nh
+      self.homeModules.omniwm
+      self.homeModules.ghostty
     ];
 
     programs = {
@@ -30,6 +32,8 @@
       nh.darwinFlake = "${config.home.homeDirectory}/nix-conf";
       fish.shellAliases.os-update = lib.mkForce "nh darwin switch -u";
       git.settings.user.email = "martin.treml@agilox.net";
+      # Installed via the Homebrew cask
+      ghostty.package = null;
     };
 
     home = {
@@ -37,7 +41,7 @@
       username = "martin.treml";
       homeDirectory = "/Users/martin.treml";
       sessionVariables = {
-        TERMINAL = "kitty";
+        TERMINAL = "ghostty";
         EDITOR = "vim";
       };
       packages = with pkgs; [

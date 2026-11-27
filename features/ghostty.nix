@@ -7,7 +7,7 @@
   }: {
     programs.ghostty = {
       enable = true;
-      package = pkgs.unstable.ghostty;
+      package = lib.mkDefault pkgs.unstable.ghostty;
       enableFishIntegration = lib.mkIf config.programs.fish.enable true;
 
       settings = {
