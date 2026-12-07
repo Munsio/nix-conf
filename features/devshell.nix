@@ -9,6 +9,7 @@
         statix
         deadnix
         nodejs
+        just
       ];
     };
   };
