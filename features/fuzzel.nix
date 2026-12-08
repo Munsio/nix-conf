@@ -74,7 +74,7 @@
       "niri/config.kdl".text = ''include "fuzzel.kdl"'';
       "niri/fuzzel.kdl".text = ''
         binds {
-            Mod+Space { spawn "fuzzel"; }
+            Alt+Space { spawn "fuzzel"; }
             Mod+Escape { spawn "${config.home.homeDirectory}/.local/bin/fuzzel-power-menu"; }
             Mod+Ctrl+V { spawn "clipman" "pick" "--tool=CUSTOM" "--tool-args=fuzzel -w 100 -d"; }
         }
